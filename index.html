@@ -1,0 +1,129 @@
+// ===============================
+// FIREBASE DISPLAY + EDIT + DELETE
+// ===============================
+
+// MEMBERS
+db.ref("members").on("value", snapshot => {
+  const data = snapshot.val() || {};
+  const list = document.getElementById("membersList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  Object.entries(data).forEach(([id, member]) => {
+    list.innerHTML += `
+      <div class="entry">
+        <strong>${member.name}</strong><br>
+        Song: ${member.song}<br>
+        Teacher: ${member.teacher}<br>
+        Progress: ${member.progress}%<br><br>
+
+        <button onclick="editMember('${id}', '${member.name}', '${member.song}', '${member.teacher}', '${member.progress}')">Edit</button>
+        <button onclick="deleteMember('${id}')">Delete</button>
+      </div>
+    `;
+  });
+});
+
+function editMember(id, name, song, teacher, progress) {
+  const newName = prompt("Edit Name:", name);
+  const newSong = prompt("Edit Song:", song);
+  const newTeacher = prompt("Edit Teacher:", teacher);
+  const newProgress = prompt("Edit Progress:", progress);
+
+  if (newName && newSong && newTeacher && newProgress) {
+    db.ref("members/" + id).update({
+      name: newName,
+      song: newSong,
+      teacher: newTeacher,
+      progress: Number(newProgress)
+    });
+  }
+}
+
+function deleteMember(id) {
+  if (confirm("Delete this member?")) {
+    db.ref("members/" + id).remove();
+  }
+}
+
+// ATTENDANCE
+db.ref("attendance").on("value", snapshot => {
+  const data = snapshot.val() || {};
+  const list = document.getElementById("attendanceList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  Object.entries(data).forEach(([id, item]) => {
+    list.innerHTML += `
+      <div class="entry">
+        <strong>${item.name}</strong><br>
+        Date: ${item.date}<br>
+        Status: ${item.status}<br><br>
+
+        <button onclick="editAttendance('${id}', '${item.name}', '${item.date}', '${item.status}')">Edit</button>
+        <button onclick="deleteAttendance('${id}')">Delete</button>
+      </div>
+    `;
+  });
+});
+
+function editAttendance(id, name, date, status) {
+  const newName = prompt("Edit Name:", name);
+  const newDate = prompt("Edit Date:", date);
+  const newStatus = prompt("Edit Status:", status);
+
+  if (newName && newDate && newStatus) {
+    db.ref("attendance/" + id).update({
+      name: newName,
+      date: newDate,
+      status: newStatus
+    });
+  }
+}
+
+function deleteAttendance(id) {
+  if (confirm("Delete this attendance?")) {
+    db.ref("attendance/" + id).remove();
+  }
+}
+
+// TEACHERS
+db.ref("teachers").on("value", snapshot => {
+  const data = snapshot.val() || {};
+  const list = document.getElementById("teacherList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  Object.entries(data).forEach(([id, item]) => {
+    list.innerHTML += `
+      <div class="entry">
+        <strong>${item.name}</strong><br>
+        Notes: ${item.notes}<br><br>
+
+        <button onclick="editTeacher('${id}', '${item.name}', '${item.notes}')">Edit</button>
+        <button onclick="deleteTeacher('${id}')">Delete</button>
+      </div>
+    `;
+  });
+});
+
+function editTeacher(id, name, notes) {
+  const newName = prompt("Edit Name:", name);
+  const newNotes = prompt("Edit Notes:", notes);
+
+  if (newName && newNotes) {
+    db.ref("teachers/" + id).update({
+      name: newName,
+      notes: newNotes
+    });
+  }
+}
+
+function deleteTeacher(id) {
+  if (confirm("Delete this teacher report?")) {
+    db.ref("teachers/" + id).remove();
+  }
+}
